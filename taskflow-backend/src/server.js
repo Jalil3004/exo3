@@ -1,0 +1,8 @@
+require('dotenv').config();
+const app = require('./app');
+
+const PORT = process.env.PORT || 8081;
+
+app.listen(PORT, () => {
+  console.log(`TaskFlow API à l'écoute sur le port ${PORT}`);
+});

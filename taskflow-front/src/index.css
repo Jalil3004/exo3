@@ -1,0 +1,197 @@
+:root {
+  --tf-primary: #4f46e5;
+  --tf-accent:  #f59e0b;
+  --tf-dark:    #1e293b;
+  --tf-bg:      #f8fafc;
+  --tf-todo:    #64748b;
+  --tf-doing:   #2563eb;
+  --tf-done:    #10b981;
+  --tf-font: -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tf-radius: 8px;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--tf-font);
+  background-color: var(--tf-bg);
+  color: var(--tf-dark);
+}
+
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  background-color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1 {
+  color: var(--tf-primary);
+  font-size: 1.5rem;
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid var(--tf-primary);
+  color: var(--tf-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--tf-radius);
+  cursor: pointer;
+}
+
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  padding: 1rem;
+}
+
+.login-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: var(--tf-radius);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--tf-primary);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--tf-radius);
+  font-family: inherit;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--tf-primary);
+}
+
+.btn-primary {
+  background-color: var(--tf-primary);
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: var(--tf-radius);
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+
+.kanban-board {
+  display: flex;
+  gap: 1.5rem;
+  padding: 2rem;
+  overflow-x: auto;
+  flex-grow: 1;
+  align-items: flex-start;
+}
+
+.kanban-column {
+  background-color: #e2e8f0;
+  border-radius: var(--tf-radius);
+  padding: 1rem;
+  width: 320px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.col-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+.todo-title { color: var(--tf-todo); }
+.doing-title { color: var(--tf-doing); }
+.done-title { color: var(--tf-done); }
+
+
+.task-card {
+  background: white;
+  padding: 1rem;
+  border-radius: var(--tf-radius);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  cursor: grab;
+  border-left: 4px solid transparent;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-todo { border-left-color: var(--tf-todo); }
+.task-doing { border-left-color: var(--tf-doing); }
+.task-done { border-left-color: var(--tf-done); }
+
+.task-title {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.task-desc {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+
+@media (max-width: 1024px) {
+
+  .kanban-board {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    gap: 2rem;
+  }
+
+  .kanban-column {
+    width: 100%;
+    max-width: 500px; 
+    min-width: auto;
+  }
+}
+
+.logout-btn:hover {
+  background-color: var(--tf-accent);
+  border-color: var(--tf-accent);
+  color: white;
+}
